@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to Shaira my Baby 📬</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .envelope-container {
+            perspective: 1000px;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .envelope {
+            width: 300px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) 2s;
+            cursor: pointer;
+        }
+        
+        .envelope.closed {
+            transform: rotateY(0deg);
+        }
+        
+        .envelope.open {
+            transform: rotateY(180deg);
+        }
+        
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transform: rotateY(0deg);
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #a93226 0%, #d63031 100%);
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .flap.closed {
+            transform: rotateX(0deg);
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+        }
+        
+        .flap.open {
+            transform: rotateX(-180deg);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        
+        .envelope-content {
+            position: center;
+            width: 200%;      
+            height: auto;         
+            background: #fdfbf7;
+            border-radius: 4px;
+            top: 2%;
+            left: 5%;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; 
+            align-items: center;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+            padding: 20px;
+            box-sizing: border-box;
+            transition: 0.6s ease 0.2s;
+            overflow: visible;
+        }
+        
+        .envelope.open .envelope-content {
+            transform: translateY(-1%) scale(0.8);
+        }
+        
+        .letter {
+            width: auto;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        
+        .letter-content {
+            font-family: 'Georgia', serif;
+            color: #2c3e50;
+            line-height: 1.6;
+            z-index: 2;
+        }
+        
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: #c0392b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 3;
+            transition: transform 0.3s ease;
+        }
+        
+        .wax-seal:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .wax-seal i {
+            color: #fdfbf7;
+            width: 30px;
+            height: 30px;
+        }
+        
+        .address-window {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 70px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 4;
+        }
+        
+        .address-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .message {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(255,255,255,0.9);
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            text-align: center;
+            max-width: 300px;
+        }
+        
+        .message.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .controls {
+            margin-top: 30px;
+            display: relative;
+            gap: 20px;
+            z-index: 0;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #e74c3c;
+            animation: floatUp 4s linear infinite;
+            opacity: 0;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        .stamped {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border: 3px solid #c0392b;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #c0392b;
+            font-weight: bold;
+            font-size: 10px;
+            opacity: 0;
+            transform: rotate(-15deg);
+            transition: opacity 0.5s ease;
+        }
+        
+        .stamped.visible {
+            opacity: 1;
+        }
+        
+        @media (max-width: 480px) {
+            .envelope {
+                width: 250px;
+                height: 180px;
+            }
+            
+            .address-window {
+                width: 100px;
+                height: 60px;
+            }
+            
+            .message {
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="hearts-container"></div>
+    
+    <div class="envelope-container">
+        <div class="envelope closed" id="envelope">
+            <div class="envelope-front">
+                <div class="flap closed" id="flap">
+                    <div class="wax-seal">
+                        <i data-lucide="heart"></i>
+                    </div>
+                </div>
+                <div class="address-window">
+                    <div class="address-text">From: Me<br>To: My Baby</div>
+                </div>
+                <div class="stamped" id="stamp">Akia</div>
+            </div>
+            <div class="envelope-back">
+                <div class="envelope-content">
+                    <div class="letter">
+                        <div class="letter-content">
+                            <h3 class="text-2xl font-bold mb-4 text-gray-800">Hello Love!</h3>
+                            <div id="message" class="mb-4 italic text-gray-700">I know you're probably tired of me and I'm sorry. I decided to do this instead of messaging you through messenger just so there's a little difference.<br><br>I saw what you said last night, I just didn't say much and I'm definitely not ignoring you. First off, I want to apologize for assuming that you're mad at me but in my defense what I always know is that when you go silent, you're upset or mad, I sinceserly apologize for my answers last night it truly feels like wala akong gana makipag laro sayo non. and I truly apologize. You probably heard this a lot of times but I want you to know that I'll never stop improving for you. You may not like the way I love you now but we will get there mahal ko, Specially pag nag live in na tayo or rather mag ka sama na talaga. kasi from what I learned, dun kasi daw talaga malalaman kung magugustohan mo ba talaga yung tao.</div>
+                            <p class="text-gray-600">Only Yours Truly<br><span class="font-semibold text-gray-800">Your Baby</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- <div class="controls">
+        <button class="btn btn-primary" id="open-btn">
+            <i data-lucide="mail" class="inline mr-2 w-4 h-4"></i> Open Letter
+        </button>
+        <button class="btn btn-secondary" id="close-btn">
+            <i data-lucide="x" class="inline mr-2 w-4 h-4"></i> Close
+        </button>
+        <button class="btn btn-primary" id="new-message-btn">
+            <i data-lucide="refresh-cw" class="inline mr-2 w-4 h-4"></i> New Message
+        </button>
+    </div> -->
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Lucide icons
+            lucide.createIcons();
+            
+            const envelope = document.getElementById('envelope');
+            const flap = document.getElementById('flap');
+            const openBtn = document.getElementById('open-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const newMessageBtn = document.getElementById('new-message-btn');
+            const messageBox = document.getElementById('message-box');
+            const stamp = document.getElementById('stamp');
+            const heartsContainer = document.getElementById('hearts-container');
+            const randomMessage = document.getElementById('random-message');
+            
+            // const messages = [
+            //     "You're amazing just the way you are!",
+            //     "Your kindness makes the world brighter!",
+            //     "Believe in yourself - you're capable of great things!",
+            //     "Today is a gift, make the most of it!",
+            //     "Your positive energy is contagious!",
+            //     "You light up every room you enter!",
+            //     "Your unique perspective is valued!",
+            //     "Keep shining - the world needs your light!",
+            //     "You're stronger than you know!",
+            //     "Your kindness changes lives!"
+            // ];
+            
+            // Set random initial message
+            // randomMessage.textContent = `"${messages[Math.floor(Math.random() * messages.length)]}"`;
+            
+            // Function to create floating hearts
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i data-lucide="heart" class="w-6 h-6"></i>';
+                
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                
+                heartsContainer.appendChild(heart);
+                
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }
+            
+            // Create hearts periodically
+            setInterval(createHeart, 300);
+            
+            // Initialize Lucide icons after hearts are created
+            setTimeout(() => {
+                lucide.createIcons();
+            }, 100);
+            
+            // Open envelope function
+            function openEnvelope() {
+                if (envelope.classList.contains('open')) return;
+                
+                envelope.classList.remove('closed');
+                envelope.classList.add('open');
+                flap.classList.remove('closed');
+                flap.classList.add('open');
+                stamp.classList.add('visible');
+                
+                // Show message box
+                messageBox.classList.add('show');
+                
+                // Create celebration hearts
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(createHeart, i * 100);
+                }
+                
+                setTimeout(() => {
+                    lucide.createIcons();
+                }, 500);
+            }
+            
+            // Close envelope function
+            function closeEnvelope() {
+                envelope.classList.remove('open');
+                envelope.classList.add('closed');
+                flap.classList.remove('open');
+                flap.classList.add('closed');
+                stamp.classList.remove('visible');
+                messageBox.classList.remove('show');
+            }
+            
+            // New random message
+            function newMessage() {
+                const newMsg = messages[Math.floor(Math.random() * messages.length)];
+                randomMessage.textContent = `"${newMsg}"`;
+                
+                // Small animation for new message
+                randomMessage.classList.add('animate-pulse');
+                setTimeout(() => {
+                    randomMessage.classList.remove('animate-pulse');
+                }, 1000);
+            }
+            
+            // Event listeners
+            envelope.addEventListener('click', function(e) {
+                if (envelope.classList.contains('open')) {
+                    closeEnvelope();
+                } else {
+                    openEnvelope();
+                }
+            });
+            
+            openBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openEnvelope();
+            });
+            
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeEnvelope();
+            });
+            
+            newMessageBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                newMessage();
+            });
+            
+            // Add hover effects for the envelope
+            envelope.addEventListener('mouseenter', function() {
+                if (!envelope.classList.contains('open')) {
+                    this.style.transform = 'translateY(-5px)';
+                }
+            });
+            
+            envelope.addEventListener('mouseleave', function() {
+                if (!envelope.classList.contains('open')) {
+                    this.style.transform = 'translateY(0)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
